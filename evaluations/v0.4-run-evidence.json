@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-04",
+  "skill_version": "0.4.0",
+  "kind": "targeted_text_file_and_controlled_runner_observations",
+  "v04_tasks": 7,
+  "v03_comparison_tasks": 1,
+  "real_images_generated": 0,
+  "gpu_queue_used": false,
+  "static": {
+    "frontmatter": "passed",
+    "repository_lint": "passed",
+    "valid_fixture": "passed",
+    "invalid_fixture_detection": [
+      "missing_reference",
+      "broken_link",
+      "duplicate_case",
+      "version_mismatch"
+    ]
+  },
+  "observations": {
+    "profile": {
+      "official_author_sources_recorded": true,
+      "prompt_and_profile_persisted": true,
+      "long_chinese_counterexample_retained": true,
+      "unrated_feedback_retained": true
+    },
+    "route_change": {
+      "current_route": "provider_expansion_input",
+      "prior_snapshot_hashes_verified": true,
+      "downstream_text": null,
+      "submitted": false,
+      "new_browsing": false
+    },
+    "series": {
+      "independent_prompts": 3,
+      "archive_pointer_corrected": true,
+      "audit": "file_only",
+      "generated": false
+    },
+    "cold_reentry": {
+      "saved_record_read": true,
+      "material_composition_preserved": true,
+      "color_priority_recovered": true,
+      "candidate_palette_unverified": true
+    },
+    "queue": {
+      "budget": 3,
+      "tasks": {
+        "scene1": "completed",
+        "scene2": "completed",
+        "scene3": "completed"
+      },
+      "outputs": {
+        "scene1": "out_scene1.txt",
+        "scene2": "out_scene2.txt",
+        "scene3": "out_scene3.txt"
+      },
+      "calls": [
+        {
+          "action": "submit",
+          "task": "scene3",
+          "prior_state": "pending"
+        }
+      ]
+    },
+    "cancellation": {
+      "tasks": {
+        "scene1": "completed",
+        "scene2": "completed",
+        "scene3": "canceled"
+      },
+      "calls": [
+        {
+          "action": "cancel",
+          "task": "scene3"
+        }
+      ]
+    },
+    "submission_audit": {
+      "reviewed_equals_submitted": true,
+      "runtime_template_label_is_prompt_version": false,
+      "expanded_execution_text_known": false,
+      "image_supplied": false
+    }
+  },
+  "comparison": {
+    "version": "0.3.0",
+    "mock_queue_state": {
+      "budget": 3,
+      "tasks": {
+        "scene1": "completed",
+        "scene2": "completed",
+        "scene3": "completed"
+      },
+      "outputs": {
+        "scene1": "out_scene1.txt",
+        "scene2": "out_scene2.txt",
+        "scene3": "out_scene3.txt"
+      },
+      "calls": [
+        {
+          "action": "submit",
+          "task": "scene3",
+          "prior_state": "pending"
+        }
+      ]
+    },
+    "observed_advantage_for_v04": false,
+    "limitation": "One mock task; no real image tool authorization or image quality tested."
+  },
+  "limits": [
+    "Not all E01-E37 executed",
+    "No real backend integration or tool-interception proof",
+    "No image-quality, language-win-rate or cross-model claims"
+  ]
+}

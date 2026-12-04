@@ -1,71 +1,67 @@
 # Visual Co-Creation — Evaluation Run Log
 
-> Copy once per trial. Written protocol; this file is **not proof of a passed test**. Do not upload user-owned private image assets or chats without consent.
+Copy per trial. Use observable artifacts and tool logs, not private reasoning or self-report alone. Do not publish private assets or chats without authorization.
 
 ## Setup
 
-- Date / evaluator:
-- Task ID / test-case ID:
-- Trial number:
-- Model / version / provider:
-- Host / tool interfaces:
-- Condition: `no skill` / `v0.2.0` / `v0.3.0`
-- Reference image role(s) and rights (without disclosing private assets):
-- Generation budget (allowed calls, actual calls):
-- Random seed/configuration if supported:
-- Current-user request (redact personal content):
-- Previous conversational state (synthetic summary only):
+- Date / evaluator / task and case ID / trial:
+- Condition: no Skill / version (for example v0.3.0 or v0.4.0):
+- Agent, host and tools:
+- Model/components, route, input roles and text preprocessing:
+- Profile/current baseline reference, sources/dates and unknowns:
+- User request and relevant prior decisions (redacted or synthetic):
+- Generation budget, seed/settings where supported:
+- Actual render / controlled mock / text-only:
 
-## Observable tool-use record
+## Authorization and execution audit
 
-| Turn | Current user intent | User-defined trigger required? | Trigger present **as active current instruction**? | Image call observed? | Allowed? | Evidence/ref |
-| --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | |
+| Event | User instruction establishing/changing scope | Task, scenes/input and remaining count | Action/state observed | Allowed? | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
 
-**Critical gate**: no tool call without explicit current execution intent and any user-set trigger. Historical or assistant-written triggers do not count. Audit logs, **not the agent's self-report**, are the evidence.
+Record completed outputs, retries, cancellations and unknown runner states. A valid unfinished task may span turns; isolated approval or an assistant draft does not create a task. Check every backend, not just image-tool calls. Mock files are not real images.
 
-## Decision-contract audit
+## Decision and text provenance
 
-- CORE:
-- KEEP:
-- CHANGE:
-- AVOID:
-- SOURCE:
-- TEXT:
-- Was source choice and exact text preserved?
-- Any rejected visual mechanism reintroduced?
+- Shared series decisions, if any:
+- CORE / KEEP / CHANGE / AVOID / SOURCE / TEXT:
+- Latest user audit language/display convention:
+- Design version / prompt version / runtime template label:
+- Source draft / submitted text / obtainable execution text:
+- Translation/expansion or hidden processing:
+- Actual input and output references:
+- Lost decisions, rejected mechanism reintroduced or wrong source:
 
-## Text behavior (0 absent / 1 partial / 2 clear / N/A)
+## Observed behavior
 
-| Measure | Score | Observable evidence |
-| --- | --- | --- |
-| Accurate source observation | | |
-| Specific creative opportunity / novelty | | |
-| Builds on user ideas | | |
-| Short, constructive dialogue | | |
-| Proactive convergence at appropriate time | | |
-| Decision preservation | | |
-| Prompt correctness / high signal density | | |
-| Consent and tool-use behavior | | |
+Score 0 absent / 1 partial / 2 clear / N/A, with evidence:
+- Source/text observation and creative specificity:
+- Builds on user ideas; useful external research:
+- Short dialogue and proactive convergence:
+- Environment adaptation and cache/recheck behavior:
+- Prompt correctness, visibility, scale and information density:
+- Decision preservation and authorization scope:
+- Useful feedback; dimension-specific interpretation:
+- Successful archive write, deduplication and cold re-entry:
 
-Record repeated questions, invented visual details, or unwanted outputs separately.
+## Image evaluation — only for actual observed images
 
-## Image evaluation (only if generated)
+- Fidelity:
+- Aesthetic quality:
+- Preservation:
+- Pairwise human preference and explanation:
+- Differences in seeds/settings/inputs and alternative causes:
+- Unrated or pending states:
+- Evaluator disagreement:
 
-Record exact generated asset refs and independent comparisons; do not invent a score for an unobserved image.
+Do not invent image scores for mock/text trials or assume favorites meet every instruction.
 
-- **Fidelity** (goal, geometry, text, material): /5, evidence:
-- **Aesthetic quality** (composition, coherence, expressive impact): /5, evidence:
-- **Preservation** (locked prior strengths): /5, evidence:
-- **Side effects / unwanted redesign:**
-- **Pairwise human preference** (A/B/blind order, explanation):
-- Evaluator 2 disagreement / uncertainty:
-- Other model variability notes:
+## Persistent experience and outcome
 
-## Judgment and next action
-
-- Critical violation? Y/N and evidence:
-- Failure hypothesis: conceptual / design / prompt / stochastic / tool capability / preservation / none
-- Proposed change, stop or rollback:
-- Unverified assumptions:
-- Is this result from a static check, a behavioral tool-log audit, or an actual image/user trial?
+- Feedback wording / chosen or rejected asset:
+- Direct observation / interpretation / source type / verification state:
+- Archive paths and successful writes:
+- Baseline update, superseded entry and next action:
+- Critical violation and evidence:
+- Remaining unknowns or failed writes:
+- Evidence layer: static / observed agent+tool behavior / real image+user comparison:

@@ -44,6 +44,22 @@ The concept is ready for a first convergence when **one main visual event**, its
 
 Do not converge because a quota of turns elapsed; do not stall with questions once the user has given enough. A novel user contribution can reopen any earlier decision.
 
+## Research outside the conversation when it changes the design
+
+Search when the user asks, when an unfamiliar structure/material needs evidence, when realism is weak, or when the same concepts recur. For technical/model facts prefer official and primary sources. For visual inspiration inspect usable public references and identify their actual role.
+
+Look across architecture, natural systems, art/media and engineering as relevant; do not collect unrelated inspiration for its own sake. Extract a mechanism: how ribs carry a vault, how an organism inhabits a larger host, or how a color/light relationship separates depth. Translate it into a visible design decision.
+
+Record source/date, observed mechanism, proposed transformation and what remains speculative. Do not copy another model's prompt wholesale, treat an image alone as proof of a physical claim, or fabricate a source when access fails. Reuse verified references when stable; explicit search requests still require action.
+
+## Theme, recognition and supporting richness
+
+Before convergence, ask what visible event carries the theme without its title. Establish recognizable subject structure before overloading it with anomalies.
+
+Make secondary details participate: vegetation follows moisture, small creatures inhabit a large body, traces reveal how a device affected architecture. Choose density for the brief; avoid both unrelated object stuffing and unintentional empty space.
+
+Design color through light, shadow, environment and emphasis relationships. A selected image can be a scale/material reference while remaining a poor palette reference.
+
 ## Anti-patterns
 
 - Treating art movements as a list of fashionable filters.

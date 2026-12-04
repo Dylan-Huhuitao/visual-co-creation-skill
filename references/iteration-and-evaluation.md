@@ -46,9 +46,21 @@ After **2–3 materially similar misses** despite a clear requirement, stop trea
 
 Judge a new result against the **best prior version**, not just the most recent one. A small gain in fidelity does not automatically justify loss of aesthetic unity.
 
+## Obtain feedback and compare existing evidence
+
+At a completed batch or key decision, ask one discriminating question unless feedback is already sufficient. Record user wording by dimension; selected does not mean every feature is preferred, and unrated does not mean failed. Mark unanswered feedback pending.
+
+Compare the best prior result and reuse existing same-prompt/different-seed or same-seed/different-adapter samples. Record all meaningful changes before explaining a difference. Similar seeds do not remove model/route variation; differing language, wording, adapter and composition are confounds if changed together.
+
+Treat runtime failures separately from visual failures. An old template label is not evidence of an old prompt; inspect actual task text. Before recovery, inspect completed output and runner state rather than duplicating submissions. Keep resource fixes in the runner.
+
+For a method change, verify available tools support it. Suggest a feasible alternative instead of claiming a mask/edit capability the backend does not expose.
+
+Update the authorized project baseline and iteration record using [experience-loop.md](experience-loop.md). Preserve observations, hypotheses and replaced claims separately. New comparison renders still need task authorization.
+
 ## Evidence vs narrative
 
 - Report directly visible facts separately from aesthetic interpretation.
 - Make remaining failures explicit without lengthy disclaimers.
-- Track repeatable failure patterns privately with permission; do not publish personal photos/conversations in the Skill repository.
-- For Skill effectiveness, compare enabled vs disabled or V0.2 vs V0.3 under comparable model, prompts and generation budgets; repeated image trials and human preference judgments are necessary to support a measured improvement claim.
+- Actively record useful feedback and repeatable patterns in the authorized project scope; do not publish personal photos/conversations in the Skill repository as a side effect.
+- For Skill effectiveness, compare enabled vs disabled or different Skill versions under comparable model, prompts and generation budgets; repeated image trials and human preference judgments are necessary to support a measured improvement claim.

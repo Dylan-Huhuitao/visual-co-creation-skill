@@ -2,6 +2,30 @@
 
 User-facing changes are summarized here; Git commits track exact file history.
 
+## [0.4.0] — 2026-12-04
+
+### Added
+
+- Model/environment adaptation with source types, dated evidence, cache reuse, refresh triggers and unknown-backend handling.
+- Active feedback and persistent project records: dimension-specific preference, incremental writes, supersession and cold re-entry.
+- Series/shared and per-image decision levels with independently executable prompts.
+- External research triggers and visible translation of reference mechanisms.
+- Twelve manual behavioral cases E26–E37 and expanded execution/provenance/record audit fields.
+
+### Changed
+
+- Replace current-message-only generation permission with traceable, explicitly authorized unfinished task scope across turns and backends.
+- Preserve image counts, source roles, cancellations, retry limits and recovery state checks; ambiguous approval and assistant examples still do not authorize images.
+- Add exploration/specification purpose, scale/detail feasibility and audit/submission consistency to the prompt compiler.
+- Separate design/prompt versions from runtime template labels; reuse existing comparisons before attributing outcomes.
+- Keep core instructions short and move detailed procedures into three new references.
+- Update bilingual README, synthetic examples and static checks for v0.4.0 / E01–E37.
+- Use name/description frontmatter and an explicit body version.
+
+### Validation
+
+See [V0.4 validation record](evaluations/v0.4-validation.md) for checks actually performed. Written cases and static checks are not image benchmarks. Keep experimental status; no cross-model or general image-quality improvement is claimed.
+
 ## [0.3.0] — 2026-11-14
 
 ### Added

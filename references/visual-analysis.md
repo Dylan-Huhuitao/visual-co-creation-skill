@@ -55,3 +55,11 @@ For a user-owned edit target, keep its identity as directed. For reference-only 
 ## Route B: no source image
 
 Build from the actual text brief. Identify subject, mood, medium, story and explicit constraints that were supplied. Offer visual opportunities using composition, scale, material, light, typography or timing; do **not** pretend an unseen photo exists. If a complete brief is already given, skip ideation and deliver the requested prompt or execution under the authorization gate.
+
+## Absorb selected results by dimension
+
+For each selected reference distinguish user-approved features, explicit weaknesses, unrated features and accidental output. Inspect pixels before adding new observations.
+
+If the user likes scale/material/composition but dislikes color, preserve those strengths and reopen palette. A favorite need not satisfy every prompt clause. Do not reverse a newer requirement merely because an old image was selected for another quality.
+
+Keep user preference evidence separate from a causal model claim. Record image/task and exact wording in the project archive rather than treating all selected traits as a universal style.

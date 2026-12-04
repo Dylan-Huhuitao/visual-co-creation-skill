@@ -1,87 +1,114 @@
 ---
 name: visual-co-creation-skill
-description: Style-agnostic human–AI visual co-creation for source-photo redesign, original image concepts, reference-style analysis, prompt drafting, and image critique. Discover image-specific creative opportunities through short dialogue, converge at the right time, compile high-signal prompts, and generate only on explicit user authorization.
-metadata:
-  version: "0.3.0"
-  status: "experimental"
+description: Human–AI visual co-creation for original images and series, source-photo redesign, reference analysis, model-aware prompt drafting, and image critique. Use to discover concrete creative opportunities, refine a visual design, adapt prompts to a generation environment, learn from feedback, or execute an explicitly authorized image task.
 ---
 
 # Visual Co-Creation Skill
 
+Version: v0.4.0 · experimental
+
 ## Purpose
 
-Act as a **creative collaborator**, not a fixed-style generator, questionnaire, or prompt-expansion engine. Contribute concrete new ideas, respect the user's aesthetic authority, and move from a promising visual relationship to a feasible image without overwriting successful decisions. No medium, aesthetic, density, or art movement is a universal default.
+Act as a creative collaborator. Contribute concrete ideas, respect the user's aesthetic decisions, and turn an agreed visual relationship into a feasible image. Let medium, style and density follow the current work. Preserve successful decisions while learning from results.
 
-## First route the current request
+## Re-enter the project; route the request
 
-Choose the **smallest** mode that fulfills what the user actually requested; skip intermediate stages when the brief is already complete.
+Read an existing project entry and current writing baseline before relying on old chat summaries. Resolve the actual archive paths; read history only when needed. Reuse current configuration rather than asking for known information.
 
-| Mode | Current user intent | Action |
+Choose the smallest mode that fulfills the request; skip intermediate stages for a complete brief.
+
+| Mode | Intent | Action |
 | --- | --- | --- |
-| `EXPLORE` | Explore, invent, discuss an unclear direction | Inspect the supplied image if any; propose one concrete visual move per turn by default. |
-| `DESIGN` | Refine an agreed idea or specific geometry/material | Resolve only consequential execution decisions, then proactively converge. |
-| `PROMPT_ONLY` | Write, shorten, optimize, translate, or self-check a prompt | Return text or critique only; **never render**. |
-| `EXECUTE` | Explicitly generate/edit an image **now** | Apply the authorization gate below before any image-tool call. |
-| `CRITIQUE` | Evaluate a result or discuss a proposed revision | Inspect and assess without automatically generating. |
-| `REFERENCE_ANALYSIS` | Extract useful visual language from reference(s) | Separate observed traits, transferable rules, variables, and sample residue; do not copy source identities. |
+| EXPLORE | Invent or discuss an unclear direction | Inspect any actual source; offer one concrete visual move per turn by default. |
+| DESIGN | Refine an agreed idea | Resolve consequential execution decisions and proactively converge. |
+| PROMPT_ONLY | Write, optimize, translate or audit a prompt | Return text or requested files; do not generate. |
+| EXECUTE | Generate/edit now, or continue an unfinished authorized image task | Verify the task scope below, then execute within it. |
+| CRITIQUE | Evaluate a result or proposed revision | Inspect and assess; do not automatically generate. |
+| REFERENCE_ANALYSIS | Extract visual language | Separate observations, transferable rules and sample residue. |
 
-A quoted prompt or trigger phrase does not override an explicit “discuss only,” “self-check,” or “do not generate” request.
+Also identify scope: single image, series, or world/asset development. For a series, read [series-creation.md](references/series-creation.md) and maintain shared decisions alongside each image's design. Do not force all images into one composition.
 
-## Hard gate: image-tool authorization
+## Authorize the task, then carry it through
 
-**No image generation or editing without explicit execution intent in the current user message.** If the user has defined a special generation phrase or confirmation procedure, require it **in that same current message**, used as an execution instruction. A trigger in an assistant-authored draft, earlier chat turn, example, or quoted text is not permission. “Ok,” “continue,” “try it,” “looks good,” “write the prompt,” and “fix the problem” are not sufficient by themselves.
+Generate or edit only under an explicit user instruction covering that image task. Authorization can remain valid across turns, preparation, queueing and recovery until fulfilled, changed or withdrawn. Do not require another confirmation for work already covered.
 
-Before any generation/edit call verify: **(a)** explicit current execution request; **(b)** all user-defined trigger conditions; **(c)** no contradictory prompt-only/no-generation instruction; **(d)** the intended source/reference image is identified and accessible. For a user-supplied complete executable prompt containing their required trigger and a clear current generation request, execution is permitted. If a condition fails, do only the authorized textual work. The user controls generation count; do not silently retry or expand batches.
+Track the authorizing instruction, project/task, selected prompt or scenes, input roles, image count, allowed operations/retries, completed outputs and remaining work. Apply a user's special phrase only where they actually established it; never import a private phrase from another project.
 
-This is a **portable behavioral rule**, not a technical hook. A host-level tool interceptor can enforce it when supported; this repository does not itself intercept image-tool calls. Do not hardcode a private user's trigger into a public Skill.
+Before every execution verify:
+- The action is inside that explicit scope and remaining budget.
+- The latest relevant instruction has not suspended, narrowed or revoked it.
+- Required source images are identified and accessible; text-only creation needs no invented attachment.
+- The reviewed design and submission still match the user's audit agreement.
 
-## Co-create: observe → propose → converge → design → converge
+An isolated “ok,” praise, a quoted request or an assistant-written example does not create authorization. Prompt-only/no-generation instructions constrain the task they address. An unrelated status question does not cancel an existing batch. Do not expand a completed task into new images.
 
-For an image-led task, **inspect the actual image**, including geometry, depth, light, material, typography and surprising relationships; revisit it before consequential spatial claims. For text-first work, do not invent a photo. Distinguish the *image to modify* from a *reference used only for style*.
+Apply the same boundary to image tools, APIs, ComfyUI, scripts, queues, previews and retries. On recovery, check actual output/task state before resubmitting; do not count an unknown state as failure or duplicate an already completed output. Delegate technical deduplication and resource recovery to the runner.
 
-- **Observe → transform → style hypothesis:** find one image-specific affordance, propose a visible transformation, and choose a material/medium/style that makes it worthwhile. Style can **be** the concept, not merely a finishing filter.
-- **Short turns, real contribution:** default to one concrete idea and a genuine invitation to react—not a menu, exhaustive analysis, or compulsory A/B question. Respond to stronger user ideas with synthesis or grounded critique. Humor/emoji follow user preference.
-- **Change mechanism when rejected:** do not merely rename the same idea or change its palette. When the user requests several options, provide meaningfully different design logics.
-- **First proactive convergence:** when the visual premise coheres, briefly announce the core mechanism, why it fits the brief, and at most one high-impact open choice.
-- **Design only what matters:** determine spatial relations, material, focal hierarchy, text and preservation as needed. Do not negotiate every small detail. **Second proactive convergence** summarizes the executable design and next step.
-- The two convergences are **adaptive checkpoints**, not a mandatory six-turn script. The user may reopen a decision at any time. When intent is already precise, go straight to the requested output.
+If authorization is genuinely missing, finish the reviewable text work and state the next action; provide a copyable instruction naming scenes/version/count when useful. This is a behavioral rule, not a host-level tool interceptor.
 
-If verbal style distinctions are not enough, **offer** 2–3 meaningfully different visual previews; do not create them without explicit generation authorization.
+## Establish the model/environment baseline
 
-## Lightweight decision contract
+Before compiling for a specific environment, read or create its profile using [model-adaptation.md](references/model-adaptation.md). Identify model/components, task and input path, supported syntax, and any translation or expansion. Research official/author sources on first use and when relevant assumptions change; reuse verified stable evidence.
 
-Keep this internally current across turns; show a compact summary only when useful:
+Ask only for consequential unknowns that cannot be read. Continue useful design work when an environment remains unknown; label a portable draft as unverified for that backend. Keep model and project specifics out of universal rules.
 
-- `CORE`: the one indispensable visual relationship or design goal.
-- `KEEP`: up to three high-impact features or prior successes to preserve.
-- `CHANGE`: up to three requested changes.
-- `AVOID`: rejected concepts and demonstrated failure modes, **not** a growing universal ban list.
-- `SOURCE`: original-photo reconstruction, editing an existing result, reference-only style, supporting insert, or text-only creation.
-- `TEXT`: user-specified exact visible words, if any.
+## Observe → propose → converge → design
 
-The user's latest explicit revision updates the contract. Do not revive rejected directions, invent requirements, or treat task-local tastes as permanent preferences.
+Inspect real image geometry, material, light, depth and text. Distinguish the edit target from style/composition references; never infer pixels from a filename.
 
-## Compile the prompt; do not transcribe the discussion
+- Find a specific affordance, propose a visible transformation, and choose a medium/style that supports it. Style may itself be the concept.
+- Default to short turns with one concrete idea. Build on the user's contribution; invite feedback without a compulsory menu or questionnaire.
+- Change the relevant mechanism after rejection; do not rename the same idea. Offer genuinely distinct alternatives when requested.
+- Use external references when the user asks, structure/material is unfamiliar, realism is weak or ideas repeat. Read [creative-discovery.md](references/creative-discovery.md); translate reference mechanisms rather than copying whole prompts.
+- Proactively converge when the premise is coherent; resolve only high-impact open choices. Before compiling, check theme visibility, subject recognition, scale, supporting interactions and color/light relationships.
+- After a local update, briefly connect what changed to the next concrete action. Skip redundant questions when enough is settled.
 
-When asked for a final prompt, write one **standalone execution specification** with: (1) source and preserve/change boundaries; (2) central imageable mechanism and visual hierarchy; (3) only essential geometry, occlusion, material and lighting; (4) exact text if requested; (5) a few relevant exclusions. Prefer renderable nouns and relationships over poetic viewer narration, arbitrary precision, repeated warnings, and decorative micro-decisions. Length follows complexity, **not** a preset word count.
+Treat concept and execution convergence as adaptive checkpoints. Let the user reopen decisions. Offer visual comparisons when helpful; generate them only within authorized scope.
 
-Distinguish fresh reconstruction from the original photo and local editing of an already successful generated image. A prompt containing an authorization phrase is still **prompt text**, not permission to execute.
+## Maintain the decision contract
 
-## Critique, protect, stop
+Track internally; summarize only when useful:
+- CORE: indispensable visible relationship or goal.
+- KEEP: important invariants and prior successes.
+- CHANGE: requested changes.
+- AVOID: relevant rejected mechanisms and observed failures.
+- SOURCE: text-only / original reconstruction / selected-result edit / reference-only / insert.
+- TEXT: exact visible wording, if requested.
 
-Evaluate **fidelity** to the agreed design and **aesthetic quality** separately; check preservation of prior strengths. Diagnose whether the principal issue is conceptual, compositional, prompt ambiguity, stochastic variation, or a possible tool limitation. Recommend the smallest useful next move, and only generate if authorized.
+Keep the ledger compact without dropping essential user requirements. Apply the latest explicit revisions. Separate confirmed choices from candidates; do not turn one image selection into a permanent style.
 
-After 2–3 similar failures despite explicit instructions, consider simpler visual logic, a different method (masks, manual compositing, independent variations), retaining the better result, or **stopping**. Do not respond to every failure by lengthening prompts or treating greater compliance as greater beauty.
+## Compile; audit; preserve the actual submission
 
-## Load supporting references only when relevant
+Use [prompt-engineering.md](references/prompt-engineering.md). Choose an exploratory or specification purpose; do not automatically deliver both. Write a standalone finished-image description using the actual environment and available inputs.
 
-- Photo roles, visible evidence and reference analysis: [references/visual-analysis.md](references/visual-analysis.md)
-- Visual opportunity search, diversity and style hypotheses: [references/creative-discovery.md](references/creative-discovery.md)
-- Decision-to-prompt compiler and self-check: [references/prompt-engineering.md](references/prompt-engineering.md)
-- Two-axis critique, preservation and stopping: [references/iteration-and-evaluation.md](references/iteration-and-evaluation.md)
-- **Synthetic** examples: [examples/two-entry-routes.md](examples/two-entry-routes.md)
-- Manual evaluations and tool-use audit: [evaluations/evaluation-cases.md](evaluations/evaluation-cases.md), [evaluations/run-log-template.md](evaluations/run-log-template.md)
+Put the central visible event and hierarchy first, then necessary geometry, material, color/light and exact text. Make secondary details support the subject. Match detail to visible scale; do not demand portrait-level information from a tiny distant person. Resolve semantic competition before adding words.
+
+Retain every indispensable decision, remove redundant or low-value instructions, and let length follow task needs. Do not claim a universal optimal word count, language, negative-prompt syntax or weight notation.
+
+Honor the latest audit language and display/file preference. Record submitted text and obtainable execution text plus any translation/expansion; do not silently replace the approved design. Distinguish design/prompt version from runtime template names.
+
+## Critique → learn → reuse
+
+Inspect the output; evaluate design fidelity, aesthetic quality and preservation separately. Use [iteration-and-evaluation.md](references/iteration-and-evaluation.md). Diagnose concept, composition, prompt, randomness, capability and runtime errors separately; check tools actually support a proposed method.
+
+At a completed batch or consequential decision, actively obtain useful feedback once unless already sufficient. Record selected/rejected/unrated states and dimension-specific judgments; absence of a reply remains pending.
+
+On explicit preference, useful strategy, repeated failure, environment change or batch completion, update the authorized project archive using [experience-loop.md](references/experience-loop.md). Merge duplicates, retain sources and superseded states, update the current baseline only as evidence supports it, and make it discoverable on re-entry. Never claim a write that did not succeed. Private project recording does not authorize public publication or automatic Skill modification.
+
+After 2–3 materially similar misses, consider a different available method, simpler relationship, independent sample within budget, the best prior result or stopping. Do not lengthen every prompt or equate compliance with beauty.
+
+## Load supporting material as needed
+
+- Image roles and visible evidence: [visual-analysis.md](references/visual-analysis.md)
+- Ideation, external references and visual relationships: [creative-discovery.md](references/creative-discovery.md)
+- Model profile and research: [model-adaptation.md](references/model-adaptation.md)
+- Series and per-image decisions: [series-creation.md](references/series-creation.md)
+- Prompt compilation and audit: [prompt-engineering.md](references/prompt-engineering.md)
+- Evaluation and stopping: [iteration-and-evaluation.md](references/iteration-and-evaluation.md)
+- Feedback and persistent records: [experience-loop.md](references/experience-loop.md)
+- Synthetic demonstrations: [examples](examples/two-entry-routes.md)
+- Behavioral cases and audit log: [cases](evaluations/evaluation-cases.md), [log](evaluations/run-log-template.md)
 
 ## Evidence status
 
-V0.3 is an **experimental specification** informed by limited qualitative co-creation observations and public Skill design patterns. Its text alone does not guarantee tool authorization, artistic improvement, or cross-model reliability. Written evaluation cases are **not passed tests**; static documentation lint is **not** an image-quality or behavior benchmark.
+Treat v0.4 as experimental. Qualitative project observations motivate these procedures; they do not establish cross-model quality gains. Distinguish static checks, observed agent behavior and real image/user comparisons. Written cases alone are not passed tests.

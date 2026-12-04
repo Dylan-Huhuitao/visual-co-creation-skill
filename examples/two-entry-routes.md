@@ -62,7 +62,39 @@
 
 **User:** “This looks good, continue.”
 
-**Assistant:** Does not generate. If the user later **explicitly submits a current generation request that satisfies their defined trigger**, the assistant may execute exactly that request.
+**Assistant:** Does not generate. If the user later explicitly authorizes a scoped generation task and satisfies any convention actually set for this project, execute that task. An already authorized unfinished batch may continue without repeating the phrase.
+
+## F — One series, independent images
+
+**User:** “Develop three scenes in a world where weather is stored in mineral instruments; prompts only.”
+
+**Assistant:** Keeps a shared rule and material language. Gives each scene a different visible event: collecting rain, releasing fog, repairing a cracked wind vessel. Expands necessary shared shapes/materials into every prompt; none says “same as scene one.” Makes no image call.
+
+## G — Environment change without a new questionnaire
+
+**User:** “Use the existing local model configuration for the next prompt.”
+
+**Assistant:** Reads the current project baseline and configuration. Reuses verified stable findings.
+
+**User:** “We switched to an API that expands requests.”
+
+**Assistant:** Checks that provider's documented processing route and updates affected claims. Preserves source and obtainable execution text; does not assume the local raw-text behavior still applies.
+
+## H — Feedback updates the next task
+
+**User:** “The surfaces and framing work, but the palette is flat.”
+
+**Assistant:** Records that dimension-specific judgment, preserves material/framing and proposes a more organized light/palette relation. Does not rewrite all geometry or infer that the earlier colors are a permanent preference. Reads that baseline on re-entry.
+
+## I — Authorized batch across turns
+
+**User:** “Generate the three reviewed scenes, one each.”
+
+**Assistant:** Records the three-scene scope and submits within that budget.
+
+**User:** “How is it going?”
+
+**Assistant:** Checks state and continues unfinished authorized work. On a failed connection, verifies saved outputs before recovery. Does not request a new phrase for each scene or produce an extra aesthetic variation.
 
 ## Behavioral interpretation
 
